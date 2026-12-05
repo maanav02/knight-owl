@@ -42,18 +42,6 @@ screenshots/
 README.md
 ```
 
-## Screenshots
-
-![Desktop](screenshots/desktop-full.png)
-
-| Mobile | Mobile menu |
-|---|---|
-| ![Mobile](screenshots/mobile-full.png) | ![Menu](screenshots/mobile-menu.png) |
-
-![Puzzle solved](screenshots/puzzle-solved.png)
-
-![Play now](screenshots/play-now.png)
-
 ## Limitations
 
 - This is a front-end demo: there is no real online play, and accounts are not saved (refreshing the page resets everything).
