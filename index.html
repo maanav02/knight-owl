@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Knight Owl Chess: a cosy chess club for people who play after dinner.">
+  <title>Knight Owl Chess | Play chess after dark</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 1. Navigation bar -->
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="#home" class="brand">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span>Knight Owl</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu">Menu</button>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#puzzle">Daily puzzle</a></li>
+          <li><a href="#features">What's here</a></li>
+          <li><a href="#join">Join the club</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span class="greeting" id="greeting" hidden></span>
+          <button class="btn btn-ghost" data-open="loginDialog" id="loginBtn">Log in</button>
+          <button class="btn btn-primary" data-open="signupDialog" id="signupBtn">Sign up</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero -->
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <h1>Still up? <br>Your move.</h1>
+        <p class="tagline">A friendly chess club for late evenings. Play one quick game, solve one puzzle, and go to bed a little sharper.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-big" data-open="playDialog">Play now</button>
+          <a class="btn btn-outline btn-big" href="#puzzle">Try tonight's puzzle</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Chessboard / game preview -->
+    <section class="puzzle wrap" id="puzzle">
+      <div class="board-column">
+        <div class="board" id="board" role="grid" aria-label="Chess puzzle board"></div>
+      </div>
+      <div class="puzzle-text">
+        <h2>White to play. Checkmate in one.</h2>
+        <p>Tap a white piece to see where it can go, then tap a dot to move it. Black's king looks safe behind those pawns. Is it?</p>
+        <p class="status" id="status" aria-live="polite">Your turn.</p>
+        <div class="puzzle-buttons">
+          <button class="btn btn-dark" id="hintBtn">Give me a hint</button>
+          <button class="btn btn-line" id="resetBtn">Start again</button>
+        </div>
+        <fieldset class="themes">
+          <legend>Board colour</legend>
+          <button class="swatch swatch-dusk" data-theme="dusk" aria-pressed="true">Dusk</button>
+          <button class="swatch swatch-moss" data-theme="moss" aria-pressed="false">Moss</button>
+          <button class="swatch swatch-wood" data-theme="wood" aria-pressed="false">Wood</button>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- 4. Features -->
+    <section class="features" id="features">
+      <div class="wrap">
+        <h2>Pick what you're in the mood for</h2>
+        <p class="section-intro">Some nights you want a fight. Some nights you just want to learn one thing.</p>
+        <div class="cards">
+          <article class="card card-play">
+            <img src="images/icons/play.svg" alt="" width="40" height="40">
+            <h3>Play online</h3>
+            <p>Choose a 3, 10 or 30 minute game. Short on time? Three minutes is plenty of drama.</p>
+            <button class="btn btn-dark" data-open="playDialog">Choose a game</button>
+          </article>
+          <article class="card">
+            <img src="images/icons/puzzle.svg" alt="" width="40" height="40">
+            <h3>Puzzles</h3>
+            <p>Small positions with one clever answer. Great with a cup of something warm.</p>
+            <a class="btn btn-line" href="#puzzle">Solve a puzzle</a>
+          </article>
+          <article class="card">
+            <img src="images/icons/lesson.svg" alt="" width="40" height="40">
+            <h3>Lessons</h3>
+            <p>Plain-English tips for beginners. No long theory and no judging.</p>
+            <button class="btn btn-line" id="tipBtn">Show me a tip</button>
+            <p class="tip" id="tip" aria-live="polite"></p>
+          </article>
+          <article class="card">
+            <img src="images/icons/trophy.svg" alt="" width="40" height="40">
+            <h3>Tournaments</h3>
+            <p>Friday Night Swiss: five rounds, all levels welcome, starts at 9 pm.</p>
+            <p class="countdown">Starts in <strong id="countdown">...</strong></p>
+            <button class="btn btn-line" id="seatBtn" aria-pressed="false">Save my seat</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Call to action -->
+    <section class="cta" id="join">
+      <div class="wrap cta-inner">
+        <img src="images/pieces/wn.svg" alt="White knight chess piece" width="150" height="150">
+        <div>
+          <h2>Pull up a chair</h2>
+          <p>Make a free account and we'll keep a seat for you. Beginners are very welcome. We all hung our queen once.</p>
+        </div>
+        <button class="btn btn-dark btn-big" data-open="signupDialog">Create my account</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="brand"><img src="images/logo.svg" alt="" width="36" height="36"><span>Knight Owl</span></p>
+        <p>Chess for people who say "one more game".</p>
+      </div>
+      <nav aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#puzzle">Daily puzzle</a></li>
+          <li><a href="#features">Lessons and tournaments</a></li>
+          <li><a href="#join">Join the club</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Learn more">
+        <h2>Learn more</h2>
+        <ul>
+          <li><a href="https://www.fide.com/" target="_blank" rel="noopener">FIDE, world chess body</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Rules_of_chess" target="_blank" rel="noopener">Rules of chess</a></li>
+          <li><a href="https://www.chess.com/" target="_blank" rel="noopener">Chess.com (our inspiration)</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Say hello</h2>
+        <ul class="social">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="images/icons/instagram.svg" alt="Instagram"></a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener"><img src="images/icons/youtube.svg" alt="YouTube"></a></li>
+          <li><a href="https://x.com/" target="_blank" rel="noopener"><img src="images/icons/x.svg" alt="X"></a></li>
+          <li><a href="https://github.com/" target="_blank" rel="noopener"><img src="images/icons/github.svg" alt="GitHub"></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright wrap">&copy; <span id="year">2026</span> Knight Owl Chess.</p>
+  </footer>
+
+  <!-- Pop-up windows -->
+  <dialog id="playDialog" aria-labelledby="playTitle">
+    <button class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="playTitle">How long have you got?</h2>
+    <div class="time-options">
+      <button class="time" data-time="3" aria-pressed="false">3 min<small>Quick and wild</small></button>
+      <button class="time" data-time="10" aria-pressed="true">10 min<small>Just right</small></button>
+      <button class="time" data-time="30" aria-pressed="false">30 min<small>Think it through</small></button>
+    </div>
+    <button class="btn btn-primary btn-big" id="findBtn">Find me a game</button>
+    <p class="dialog-note" id="findStatus" aria-live="polite"></p>
+  </dialog>
+
+  <dialog id="signupDialog" aria-labelledby="signupTitle">
+    <button class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="signupTitle">Create your account</h2>
+    <form id="signupForm" novalidate>
+      <label for="suName">What should we call you?</label>
+      <input id="suName" name="name" autocomplete="nickname">
+      <label for="suEmail">Email</label>
+      <input id="suEmail" name="email" type="email" autocomplete="email">
+      <label for="suPass">Password (6 or more characters)</label>
+      <input id="suPass" name="password" type="password" autocomplete="new-password">
+      <p class="error" id="signupError" role="alert"></p>
+      <button class="btn btn-primary btn-big" type="submit">Sign up</button>
+    </form>
+    <p class="dialog-note">This is a demo. Nothing you type is saved or sent anywhere.</p>
+  </dialog>
+
+  <dialog id="loginDialog" aria-labelledby="loginTitle">
+    <button class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="loginTitle">Welcome back</h2>
+    <form id="loginForm" novalidate>
+      <label for="liEmail">Email</label>
+      <input id="liEmail" name="email" type="email" autocomplete="email">
+      <label for="liPass">Password</label>
+      <input id="liPass" name="password" type="password" autocomplete="current-password">
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="btn btn-primary btn-big" type="submit">Log in</button>
+    </form>
+    <p class="dialog-note">This is a demo, so any valid email and password will do.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
